@@ -1,0 +1,29 @@
+{% extends 'tasks/base.html' %}
+
+{% block content %}
+<div class="detail-card">
+    <div class="task-card-top">
+        <span class="badge priority-{{ task.priority }}">{{ task.get_priority_display }}</span>
+        <span class="badge status-{{ task.status }}">{{ task.get_status_display }}</span>
+    </div>
+
+    <h1>{{ task.title }}</h1>
+
+    {% if task.description %}
+        <p class="description">{{ task.description }}</p>
+    {% else %}
+        <p class="description muted">No description provided.</p>
+    {% endif %}
+
+    <div class="meta">
+        <div><span>Due Date</span>{{ task.due_date|default:"Not set" }}</div>
+        <div><span>Created</span>{{ task.created_at|date:"M d, Y" }}</div>
+    </div>
+
+    <div class="actions">
+        <a href="{% url 'task_update' task.pk %}" class="btn btn-primary">Edit</a>
+        <a href="{% url 'task_delete' task.pk %}" class="btn btn-danger">Delete</a>
+        <a href="{% url 'task_list' %}" class="btn btn-ghost">Back</a>
+    </div>
+</div>
+{% endblock %}
